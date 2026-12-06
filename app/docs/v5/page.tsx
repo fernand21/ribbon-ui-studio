@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { V5Gallery } from "../../v5-gallery";
 const siteBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 type Chapter = { id: string; title: string; summary: string; steps: string[]; notes?: string[]; example?: string };
@@ -85,10 +86,7 @@ export default function V5Documentation() {
  </section>
  <div style={{maxWidth:1180,margin:"auto",padding:"16px 24px",fontSize:13,color:"#4b647e"}}>{t.disclaimer}</div>
 
- <section className="v5-guide-gallery" aria-label={lang==="es"?"Capturas del IDE":"IDE screenshots"}>
-  <figure><a href={siteBase+"/screenshots/v5/workspace.png"}><img src={siteBase+"/screenshots/v5/workspace.png"} width={1383} height={821} alt={lang==="es"?"Explorador de proyectos, editor XML y vista previa de la cinta":"Project Explorer, XML editor and Ribbon preview"}/></a><figcaption><strong>{lang==="es"?"01 · Ubícate en el IDE":"01 · Find your way around the IDE"}</strong><p>{lang==="es"?"Abre Ribbon en el árbol del proyecto para editar el XML y revisar la vista previa. Pulsa la captura para ampliarla.":"Open Ribbon in the project tree to edit XML and check the preview. Select the screenshot to enlarge it."}</p><a className="v5-text-link" href={lang==="es"?"#proyecto":"#workflow"}>{lang==="es"?"Ver el flujo del proyecto":"See the project workflow"}</a></figcaption></figure>
-  <figure><a href={siteBase+"/screenshots/v5/ribbon-designer.png"}><img src={siteBase+"/screenshots/v5/ribbon-designer.png"} width={1180} height={711} alt={lang==="es"?"Diseñador visual con grupos y controles de una cinta de Excel":"Visual designer with groups and controls for an Excel Ribbon"}/></a><figcaption><strong>{lang==="es"?"02 · Diseña la cinta":"02 · Design the Ribbon"}</strong><p>{lang==="es"?"Añade una pestaña, un grupo y un botón. Después conecta el botón con tu callback VBA.":"Add a tab, group, and button. Then connect the button to your VBA callback."}</p><a className="v5-text-link" href="#tutorial">{lang==="es"?"Intentar el ejemplo de Excel":"Try the Excel example"}</a></figcaption></figure>
- </section>
+ <V5Gallery language={lang} siteBase={siteBase} inGuide />
  <div style={{maxWidth:1180,margin:"0 auto",padding:"16px 24px 80px",display:"flex",flexWrap:"wrap",alignItems:"flex-start",gap:32}}>
   <aside style={{alignSelf:"start",flex:"1 1 255px",maxWidth:320,background:"#fff",border:"1px solid #e0e8f2",borderRadius:14,padding:20}}>
    <label htmlFor="docSearch" style={{fontSize:13,fontWeight:800}}>{t.contents}</label>

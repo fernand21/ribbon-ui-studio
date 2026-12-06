@@ -16,9 +16,12 @@ test("server-renders the Ribbon UI Studio website", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /Ribbon UI Studio/);
-  assert.match(html, /Build Office add-ins in one IDE/);
+  assert.match(html, /The IDE for building Office add-ins/);
   assert.match(html, /Download latest release/);
   assert.match(html, /Documentation/);
+  assert.match(html, /id="screenshots"/);
+  assert.match(html, /Look inside the IDE/);
+  assert.doesNotMatch(html, /v4-ribbon-visual-designer\.png/);
   assert.match(html, /Version history/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 });

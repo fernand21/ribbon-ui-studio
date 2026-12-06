@@ -38,34 +38,7 @@ export function V4HomeSections({ lang, siteBase }: V4Props) {
   const es = lang === "es";
   return (
     <>
-      <section className="v4-showcase" id="v4">
-        <div className="v4-showcase-copy">
-          <p className="v4-eyebrow">Ribbon UI Studio v4.0.0</p>
-          <h2>{es ? "De editor RibbonX a estudio visual para complementos de Office." : "From RibbonX editor to visual Office add-in studio."}</h2>
-          <p>{es
-            ? "v4 incorpora el Diseñador Visual de Ribbon, el diseñador de VBA UserForms nativos y, en PRO, Modern Forms, diálogos modernos y gestión de licencias para add-ins."
-            : "v4 adds the Ribbon Visual Designer, a native VBA UserForm designer and, in PRO, Modern Forms, modern dialogs and add-in licensing management."}</p>
-          <div className="v4-pills">
-            <span>Ribbon Visual Designer</span><span>VBA UserForms</span><span>Modern Forms · PRO</span><span>Add-in Licensing · PRO</span>
-          </div>
-        </div>
-        <a
-          className="v4-showcase-image"
-          href={`${siteBase}/screenshots/v4-ribbon-visual-designer.png?v=20261009-original4`}
-          target="_blank"
-          rel="noreferrer"
-          title={es ? "Abrir imagen a resolución completa" : "Open full-resolution image"}
-        >
-          <img
-            src={`${siteBase}/screenshots/v4-ribbon-visual-designer.png?v=20261009-original4`}
-            alt="Ribbon UI Studio v4 Ribbon Visual Designer"
-            width={1475}
-            height={875}
-            loading="eager"
-            decoding="async"
-          />
-        </a>
-      </section>
+      <section className="v5-archive" id="v4"><a className="v5-text-link" href={`${siteBase}/docs/#v4-documentation`}>{es ? "Archivo: funciones y capturas de v4" : "Archive: v4 features and screenshots"} →</a></section>
 
       <section className="v4-editions" id="editions">
         <div className="v4-editions-head">
