@@ -39,3 +39,14 @@ test("renders the v5 tutorial and its real screenshots", async () => {
   assert.match(html, /screenshots\/v5\/v5-classic-userforms\.png/);
   assert.match(html, /screenshots\/v5\/v5-project-settings\.png/);
 });
+
+
+test("Modern Forms guide shows generated VBA examples and the ComboBox workflow", async () => {
+  const response = await render("/docs/modern-forms-guide");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /id="combobox"/);
+  assert.match(html, /frm\.cmbDepartment\.SelectedIndex = 1/);
+  assert.match(html, /Private Sub btnSave_Click\(\)/);
+  assert.match(html, /BeginLiveForm/);
+});
