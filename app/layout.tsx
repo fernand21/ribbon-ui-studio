@@ -112,7 +112,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         image: `${siteUrl}screenshots/v5/workspace.png`,
         screenshot: [
           `${siteUrl}screenshots/v5/workspace.png`,
-          `${siteUrl}screenshots/v5/ribbon-designer.png`
+          `${siteUrl}screenshots/v5/ribbon-designer.png`,
+          `${siteUrl}screenshots/v5/v5-classic-userforms.png`,
+          `${siteUrl}screenshots/v5/v5-project-settings.png`
         ],
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },

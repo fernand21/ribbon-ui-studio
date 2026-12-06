@@ -36,6 +36,40 @@ const shots: Shot[] = [
       "es": "ribbon",
       "en": "ribbon"
     }
+  },
+  {
+    "file": "v5-classic-userforms.png",
+    "width": 1180,
+    "height": 771,
+    "title": {
+      "es": "Diseñador visual de UserForms clásicos",
+      "en": "Classic UserForm visual designer"
+    },
+    "description": {
+      "es": "Un formulario de muestra con campos, botones, paleta de controles y panel de propiedades.",
+      "en": "A sample form with fields, buttons, a controls palette, and a property inspector."
+    },
+    "section": {
+      "es": "userforms",
+      "en": "classicforms"
+    }
+  },
+  {
+    "file": "v5-project-settings.png",
+    "width": 900,
+    "height": 660,
+    "title": {
+      "es": "Configuración del proyecto y compilación",
+      "en": "Project properties and build settings"
+    },
+    "description": {
+      "es": "Edita los datos del proyecto y revisa el destino de Office, el perfil y la carpeta de salida.",
+      "en": "Edit project metadata and review the Office target, build profile, and output folder."
+    },
+    "section": {
+      "es": "build",
+      "en": "build"
+    }
   }
 ];
 
@@ -67,6 +101,14 @@ export function V5Gallery({ language, siteBase, inGuide = false }: { language: L
           );
         })}
       </div>
+      <aside className="v5-tour-pro">
+        <span className="v5-tour-tag is-pro">PRO</span>
+        <h3>Modern Forms</h3>
+        <p>{es ? "Un diseñador y un runtime separados de los UserForms clásicos. En modo proyecto, se usa con complementos Excel XLAM y Ribbon 2010 o posterior." : "A designer and runtime separate from classic UserForms. In Project Mode, it is used with Excel XLAM add-ins and Ribbon 2010 or later."}</p>
+        <a className="v5-text-link" href={`${guide}#${es ? "modern" : "modernforms"}`}>{es ? "Leer el flujo de Modern Forms" : "Read the Modern Forms workflow"} <span aria-hidden="true">→</span></a>
+        {" · "}
+        <a className="v5-text-link" href={`${siteBase}/docs/#v4-documentation`}>{es ? "Ver capturas históricas de v4" : "See historical v4 screenshots"}</a>
+      </aside>
     </section>
   );
 }

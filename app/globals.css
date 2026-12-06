@@ -206,3 +206,5 @@ linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.95));box-shadow:0
 @media(prefers-reduced-motion:reduce){.v5-hero .hero-copy,.v5-hero .hero-product-shot{animation:none;transition:none}}
 
 .v5-release-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .5rem;color:#183c5c;font-weight:700;margin:16px 0 8px}.v5-release-total strong{font-size:1.35rem;font-variant-numeric:tabular-nums}.v5-release-total span{color:#415c72;font-size:.75rem;font-weight:500}
+
+.v5-tour-pro{margin-top:clamp(15px,3vw,25px);background:#fff;border:1px solid #c6d8e8;border-radius:16px;padding:18px 20px;color:#183653}.v5-tour-pro h3{font-size:1.18rem;margin:.42rem 0}.v5-tour-pro p{color:#405b74;margin:4px 0;line-height:1.5}
