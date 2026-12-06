@@ -97,6 +97,7 @@ export default function V5Documentation() {
    <h2 style={{fontSize:25,lineHeight:1.3,margin:"0 0 14px"}}>{c.title}</h2>
    <p style={{color:"#455b71",lineHeight:1.75}}>{c.summary}</p>
    <ol style={{paddingLeft:24,lineHeight:1.75}}>{c.steps.map((s,i)=><li key={i} style={{paddingBottom:9}}>{s}</li>)}</ol>
+   {(c.id==="modern"||c.id==="modernforms")&&<p><a className="v5-text-link" href={`${siteBase}/docs/modern-forms-guide/${lang==="en"?"?lang=en":""}`}>{lang==="es"?"Tutorial de la API Modern Forms: TextBox, ComboBox y Click":"Modern Forms API tutorial: TextBox, ComboBox, and Click"} →</a></p>}
    {c.example&&<><h3 style={{fontSize:15}}>{t.example}</h3><pre style={{overflowX:"auto",padding:18,borderRadius:9,background:"#122238",color:"#d7f0ff",fontSize:13,lineHeight:1.55}}><code>{c.example}</code></pre></>}
    {c.notes&&<div style={{borderLeft:"3px solid #2a80bf",background:"#f1f7fc",padding:"12px 20px",borderRadius:6}}><strong>{t.important}</strong><ul style={{lineHeight:1.65,paddingLeft:20}}>{c.notes.map((s,i)=><li key={i}>{s}</li>)}</ul></div>}
   </section>)}</article>
