@@ -21,7 +21,9 @@ test("server-renders the Ribbon UI Studio website", async () => {
   assert.match(html, /Documentation/);
   assert.match(html, /id="screenshots"/);
   assert.match(html, /Look inside the IDE/);
+  assert.match(html, /class="v5-release-total"><strong>[\d,]+<\/strong> total downloads/);
   assert.doesNotMatch(html, /v4-ribbon-visual-designer\.png/);
+  assert.match(html, /"softwareVersion":"5\.0\.0"/);
   assert.match(html, /Version history/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 });

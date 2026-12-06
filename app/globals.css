@@ -204,3 +204,5 @@ linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.95));box-shadow:0
 .v5-hero .hero-product-shot figcaption{font-size:.8rem}
 @media(max-width:860px){.v5-hero{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(prefers-reduced-motion:reduce){.v5-hero .hero-copy,.v5-hero .hero-product-shot{animation:none;transition:none}}
+
+.v5-release-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .5rem;color:#183c5c;font-weight:700;margin:16px 0 8px}.v5-release-total strong{font-size:1.35rem;font-variant-numeric:tabular-nums}.v5-release-total span{color:#415c72;font-size:.75rem;font-weight:500}

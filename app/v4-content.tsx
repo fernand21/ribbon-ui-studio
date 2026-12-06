@@ -45,13 +45,13 @@ export function V4HomeSections({ lang, siteBase }: V4Props) {
           <p className="v4-eyebrow">{es ? "Community y PRO" : "Community and PRO"}</p>
           <h2>{es ? "Dos ediciones, con una separación clara." : "Two editions, with a clear feature split."}</h2>
           <p>{es
-            ? "Community conserva un flujo potente para RibbonX, VBA y formularios nativos. PRO añade la capa moderna y las funciones de protección y distribución."
-            : "Community keeps a strong RibbonX, VBA and native-form workflow. PRO adds the modern UI layer plus protection and distribution features."}</p>
+            ? "Community incluye el diseñador RibbonX, el editor VBA y los UserForms clásicos. PRO añade Modern Forms y herramientas de protección y distribución."
+            : "Community includes the RibbonX designer, VBA editor, and classic UserForms. PRO adds Modern Forms plus protection and distribution tools."}</p>
         </div>
         <div className="v4-edition-grid">
           <article>
             <span className="v4-edition-badge">Community</span>
-            <h3>{es ? "Diseño Office sin Modern Forms" : "Office design without Modern Forms"}</h3>
+            <h3>{es ? "RibbonX, VBA y formularios clásicos" : "RibbonX, VBA, and classic forms"}</h3>
             <ul>
               <li>✓ RibbonX / VBA editing</li>
               <li>✓ Ribbon Visual Designer</li>

@@ -26,6 +26,8 @@ const isInstallerAsset = (asset:ReleaseAsset) => /\.exe$/i.test(asset.name) && !
 // Downloads from release assets that were replaced/removed and are no longer returned by the GitHub API.
 // The previous v3.0.0 portable EXE had 2 downloads before it was replaced.
 const historicalRemovedDownloads = { installer: 0, portable: 2 };
+// Last verified count, used only until the live GitHub Releases response arrives.
+const downloadSnapshot: DownloadStats = { total:349, installer:187, portable:162, loaded:false };
 
 const getProLabel: Record<Lang,string> = { en:"Get PRO", es:"Obtener PRO", pt:"Obter PRO", fr:"Obtenir PRO", de:"PRO erhalten", it:"Ottieni PRO", ru:"Получить PRO", zh:"获取 PRO", ja:"PRO を入手", hi:"PRO प्राप्त करें" };
 
@@ -91,7 +93,7 @@ export default function Home() {
   const [selectedHost, setSelectedHost] = useState<"Excel" | "Word" | "PowerPoint">("Excel");
   const [feedback, setFeedback] = useState<FeedbackIssue[]>([]);
   const [feedbackLoaded, setFeedbackLoaded] = useState(false);
-  const [downloadStats, setDownloadStats] = useState<DownloadStats>({ total:0, installer:0, portable:0, loaded:false });
+  const [downloadStats, setDownloadStats] = useState<DownloadStats>(downloadSnapshot);
   const [releaseHistory, setReleaseHistory] = useState<GitHubRelease[]>([]);
   const t = copy[lang];
   const x = extra[lang];
@@ -137,9 +139,10 @@ export default function Home() {
       .then((response) => response.ok ? response.json() : [])
       .then((releases: GitHubRelease[]) => {
         const published = releases.filter((release) => !release.draft && !release.prerelease);
+        if (!published.length) return;
         setReleaseHistory(published);
         const installerTotal = published.reduce((releaseTotal, release) => releaseTotal + release.assets
-          .filter(isInstallerAsset)
+          .filter((asset) => isInstallerAsset(asset) || /\.msi$/i.test(asset.name))
           .reduce((assetTotal, asset) => assetTotal + (asset.download_count || 0), 0), 0);
         const portableTotal = published.reduce((releaseTotal, release) => releaseTotal + release.assets
           .filter(isPortableAsset)
@@ -210,10 +213,11 @@ export default function Home() {
         <p className="hero-lede">{lang === "es" ? "Diseña la cinta y los formularios, programa en VBA y genera tu complemento de Excel, Word o PowerPoint desde un proyecto .rusproj." : "Design the Ribbon and forms, write VBA, and build your Excel, Word, or PowerPoint add-in from one .rusproj project."}</p>
         <div className="office-host-pills"><span className="host-pill excel"><b>E</b>Excel</span><span className="host-pill word"><b>W</b>Word</span><span className="host-pill powerpoint"><b>P</b>PowerPoint</span></div>
         <div className="hero-actions"><a className="button button-primary" href={`${siteBase}/docs/v5/${lang === "es" ? "" : "?lang=en"}`}>{lang === "es" ? "Ver la guía de v5" : "Explore the v5 guide"} <span aria-hidden="true">→</span></a><a className="button button-secondary" href={latestRelease} target="_blank" rel="noreferrer">{lang === "es" ? "Descargar versión publicada" : "Download latest release"} <span aria-hidden="true">↓</span></a></div>
+        <p className="v5-release-total"><strong>{formatDownloads(downloadStats.total)}</strong> {lang === "es" ? "descargas totales" : "total downloads"} <span>{downloadStats.loaded ? "GitHub Releases" : lang === "es" ? "Último recuento verificado" : "Last verified count"}</span></p>
         <p className="fine-print">{lang === "es" ? "Para Windows. La guía incluye un primer complemento de Excel paso a paso." : "For Windows. The guide walks you through your first Excel add-in."}</p>
       </div>
       <figure className="hero-product-shot">
-        <a href={`${siteBase}/screenshots/v5/workspace.png`}><img src={`${siteBase}/screenshots/v5/workspace.png`} width={1383} height={821} alt={lang === "es" ? "Explorador de proyectos junto al editor XML y la vista previa de la cinta" : "Project Explorer alongside the XML editor and Ribbon preview"} /></a>
+        <a href={`${siteBase}/screenshots/v5/workspace.png`}><img src={`${siteBase}/screenshots/v5/workspace.png`} width={1383} height={821} alt={lang === "es" ? "Explorador de proyectos junto al editor de XML RibbonX y el inspector de propiedades" : "Project Explorer alongside the RibbonX XML editor and property inspector"} /></a>
         <figcaption><span>v5 IDE</span>{lang === "es" ? "Captura real del IDE con un proyecto de ejemplo" : "Actual IDE screenshot with a sample project"}</figcaption>
       </figure>
     </section>

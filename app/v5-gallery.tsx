@@ -8,12 +8,12 @@ const shots: Shot[] = [
     "width": 1383,
     "height": 821,
     "title": {
-      "es": "Explorador del proyecto y editor VBA",
-      "en": "Project Explorer and VBA workspace"
+      "es": "Explorador del proyecto y editor RibbonX",
+      "en": "Project Explorer and RibbonX editor"
     },
     "description": {
-      "es": "Navega el proyecto y abre sus módulos desde el árbol sin salir del IDE.",
-      "en": "Navigate the project and open its modules from the tree without leaving the IDE."
+      "es": "Recorre la cinta, módulos VBA, formularios y recursos sin salir del espacio de trabajo.",
+      "en": "Navigate the Ribbon, VBA modules, forms, and resources from one workspace."
     },
     "section": {
       "es": "proyecto",

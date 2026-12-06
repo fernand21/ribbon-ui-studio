@@ -6,7 +6,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const siteUrl = "https://fernand21.github.io/ribbon-ui-studio/";
-const title = "Ribbon UI Studio 5 IDE — Microsoft Office Add-in Development Environment";
+const title = "Ribbon UI Studio 5 — IDE for Microsoft Office Add-ins";
 const description = "Ribbon UI Studio 5: integrated development environment for Office add-ins with project explorer, RibbonX designer, Monaco VBA editor, native UserForms, PRO Modern Forms, AI-assisted editing and InstallerLab deployment.";
 
 export const metadata: Metadata = {
@@ -71,15 +71,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     images: [{
-      url: "og.png",
-      alt: "Ribbon UI Studio — RibbonX and Office Custom UI editor for Windows"
+      url: "screenshots/v5/workspace.png",
+      width: 1383, height: 821,
+      alt: "Ribbon UI Studio 5 IDE: Project Explorer and RibbonX editor"
     }]
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["og.png"]
+    images: ["screenshots/v5/workspace.png"]
   }
 };
 
@@ -92,7 +93,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         "@id": `${siteUrl}#website`,
         name: "Ribbon UI Studio",
         url: siteUrl,
-        description: "Official website, documentation and downloads for Ribbon UI Studio, a RibbonX and Office Custom UI editor for Windows.",
+        description: "Official website, documentation and downloads for Ribbon UI Studio, a Windows IDE for Microsoft Office add-in projects.",
         inLanguage: "en"
       },
       {
@@ -103,20 +104,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         operatingSystem: "Windows 10, Windows 11",
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: "Microsoft Office add-in development and RibbonX design",
-        softwareVersion: "4.0.0",
+        softwareVersion: "5.0.0",
         applicationSuite: "Microsoft Office",
         description,
         url: siteUrl,
         downloadUrl: "https://github.com/fernand21/ribbon-ui-studio/releases/latest",
-        image: `${siteUrl}og.png`,
+        image: `${siteUrl}screenshots/v5/workspace.png`,
         screenshot: [
-          `${siteUrl}screenshots/editor-workspace-clean.png`,
-          `${siteUrl}screenshots/excel-preview-clean.png`,
-          `${siteUrl}screenshots/word-preview-clean.png`,
-          `${siteUrl}screenshots/powerpoint-preview-clean.png`,
-          `${siteUrl}screenshots/v4-ribbon-visual-designer.png`,
-          `${siteUrl}screenshots/v4-vba-userform-designer.png`,
-          `${siteUrl}screenshots/v4-modern-forms-designer.png`
+          `${siteUrl}screenshots/v5/workspace.png`,
+          `${siteUrl}screenshots/v5/ribbon-designer.png`
         ],
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
