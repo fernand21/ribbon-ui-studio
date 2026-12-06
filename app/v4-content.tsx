@@ -38,47 +38,20 @@ export function V4HomeSections({ lang, siteBase }: V4Props) {
   const es = lang === "es";
   return (
     <>
-      <section className="v4-showcase" id="v4">
-        <div className="v4-showcase-copy">
-          <p className="v4-eyebrow">Ribbon UI Studio v4.0.0</p>
-          <h2>{es ? "De editor RibbonX a estudio visual para complementos de Office." : "From RibbonX editor to visual Office add-in studio."}</h2>
-          <p>{es
-            ? "v4 incorpora el Diseñador Visual de Ribbon, el diseñador de VBA UserForms nativos y, en PRO, Modern Forms, diálogos modernos y gestión de licencias para add-ins."
-            : "v4 adds the Ribbon Visual Designer, a native VBA UserForm designer and, in PRO, Modern Forms, modern dialogs and add-in licensing management."}</p>
-          <div className="v4-pills">
-            <span>Ribbon Visual Designer</span><span>VBA UserForms</span><span>Modern Forms · PRO</span><span>Add-in Licensing · PRO</span>
-          </div>
-        </div>
-        <a
-          className="v4-showcase-image"
-          href={`${siteBase}/screenshots/v4-ribbon-visual-designer.png?v=20261009-original4`}
-          target="_blank"
-          rel="noreferrer"
-          title={es ? "Abrir imagen a resolución completa" : "Open full-resolution image"}
-        >
-          <img
-            src={`${siteBase}/screenshots/v4-ribbon-visual-designer.png?v=20261009-original4`}
-            alt="Ribbon UI Studio v4 Ribbon Visual Designer"
-            width={1475}
-            height={875}
-            loading="eager"
-            decoding="async"
-          />
-        </a>
-      </section>
+      <section className="v5-archive" id="v4"><a className="v5-text-link" href={`${siteBase}/docs/#v4-documentation`}>{es ? "Archivo: funciones y capturas de v4" : "Archive: v4 features and screenshots"} →</a></section>
 
       <section className="v4-editions" id="editions">
         <div className="v4-editions-head">
           <p className="v4-eyebrow">{es ? "Community y PRO" : "Community and PRO"}</p>
           <h2>{es ? "Dos ediciones, con una separación clara." : "Two editions, with a clear feature split."}</h2>
           <p>{es
-            ? "Community conserva un flujo potente para RibbonX, VBA y formularios nativos. PRO añade la capa moderna y las funciones de protección y distribución."
-            : "Community keeps a strong RibbonX, VBA and native-form workflow. PRO adds the modern UI layer plus protection and distribution features."}</p>
+            ? "Community incluye el diseñador RibbonX, el editor VBA y los UserForms clásicos. PRO añade Modern Forms y herramientas de protección y distribución."
+            : "Community includes the RibbonX designer, VBA editor, and classic UserForms. PRO adds Modern Forms plus protection and distribution tools."}</p>
         </div>
         <div className="v4-edition-grid">
           <article>
             <span className="v4-edition-badge">Community</span>
-            <h3>{es ? "Diseño Office sin Modern Forms" : "Office design without Modern Forms"}</h3>
+            <h3>{es ? "RibbonX, VBA y formularios clásicos" : "RibbonX, VBA, and classic forms"}</h3>
             <ul>
               <li>✓ RibbonX / VBA editing</li>
               <li>✓ Ribbon Visual Designer</li>

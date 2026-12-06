@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { V4HomeSections } from "./v4-content";
+import { V5Gallery } from "./v5-gallery";
 
 const latestRelease = "https://github.com/fernand21/ribbon-ui-studio/releases/latest";
 const allReleases = "https://github.com/fernand21/ribbon-ui-studio/releases";
@@ -25,6 +26,8 @@ const isInstallerAsset = (asset:ReleaseAsset) => /\.exe$/i.test(asset.name) && !
 // Downloads from release assets that were replaced/removed and are no longer returned by the GitHub API.
 // The previous v3.0.0 portable EXE had 2 downloads before it was replaced.
 const historicalRemovedDownloads = { installer: 0, portable: 2 };
+// Last verified count, used only until the live GitHub Releases response arrives.
+const downloadSnapshot: DownloadStats = { total:349, installer:187, portable:162, loaded:false };
 
 const getProLabel: Record<Lang,string> = { en:"Get PRO", es:"Obtener PRO", pt:"Obter PRO", fr:"Obtenir PRO", de:"PRO erhalten", it:"Ottieni PRO", ru:"Получить PRO", zh:"获取 PRO", ja:"PRO を入手", hi:"PRO प्राप्त करें" };
 
@@ -82,7 +85,6 @@ const community: Record<Lang, CommunityCopy> = {
   hi:{feedbackTitle:"अपना अनुभव साझा करें",feedbackBody:"बताएँ कि आप कौन-सा Office ऐप उपयोग करते हैं, क्या अच्छा रहा और क्या बेहतर होना चाहिए। आपकी सार्वजनिक राय अगले संस्करण में मदद करेगी।",feedbackButton:"अपनी राय लिखें",viewFeedback:"समुदाय की राय पढ़ें",donateTitle:"प्रोजेक्ट का समर्थन करें",donateBody:"यदि Ribbon UI Studio आपका समय बचाता है, तो आप इसके विकास के लिए वैकल्पिक दान कर सकते हैं।",donateButton:"PayPal से दान करें",donateNote:"ऐप निःशुल्क रहेगा। भुगतान PayPal सुरक्षित रूप से संभालता है और शुल्क लगा सकता है।"}
 };
 
-const shots = ["editor-workspace-clean.png", "excel-preview-clean.png", "powerpoint-preview-clean.png", "word-preview-clean.png"];
 
 function Brand() { return <div className="brand"><span className="brand-glyph" aria-hidden="true"><b>UI</b></span><span>Ribbon UI Studio</span></div>; }
 
@@ -91,15 +93,15 @@ export default function Home() {
   const [selectedHost, setSelectedHost] = useState<"Excel" | "Word" | "PowerPoint">("Excel");
   const [feedback, setFeedback] = useState<FeedbackIssue[]>([]);
   const [feedbackLoaded, setFeedbackLoaded] = useState(false);
-  const [downloadStats, setDownloadStats] = useState<DownloadStats>({ total:0, installer:0, portable:0, loaded:false });
+  const [downloadStats, setDownloadStats] = useState<DownloadStats>(downloadSnapshot);
   const [releaseHistory, setReleaseHistory] = useState<GitHubRelease[]>([]);
   const t = copy[lang];
   const x = extra[lang];
   const c = community[lang];
   const hostData = {
-    Excel:{ extension:".xlam", color:"#217346", preview:"excel-preview-clean.png", use:lang === "es" ? "Complementos para hojas, automatización, informes y herramientas de datos." : "Add-ins for worksheets, automation, reports and data tools." },
-    Word:{ extension:".dotm", color:"#2b579a", preview:"word-preview-clean.png", use:lang === "es" ? "Plantillas y complementos para documentos, formularios y flujos editoriales." : "Templates and add-ins for documents, forms and editorial workflows." },
-    PowerPoint:{ extension:".ppam", color:"#d24726", preview:"powerpoint-preview-clean.png", use:lang === "es" ? "Complementos para presentaciones, acciones de diapositivas y contenido visual." : "Add-ins for presentations, slide actions and visual content." }
+    Excel:{ extension:".xlam", color:"#217346", use:lang === "es" ? "Complementos para hojas, automatización, informes y herramientas de datos." : "Add-ins for worksheets, automation, reports and data tools." },
+    Word:{ extension:".dotm", color:"#2b579a", use:lang === "es" ? "Plantillas y complementos para documentos, formularios y flujos editoriales." : "Templates and add-ins for documents, forms and editorial workflows." },
+    PowerPoint:{ extension:".ppam", color:"#d24726", use:lang === "es" ? "Complementos para presentaciones, acciones de diapositivas y contenido visual." : "Add-ins for presentations, slide actions and visual content." }
   }[selectedHost];
   const currentRelease = releaseHistory[0];
   const currentVersion = currentRelease?.tag_name || "Latest";
@@ -137,9 +139,10 @@ export default function Home() {
       .then((response) => response.ok ? response.json() : [])
       .then((releases: GitHubRelease[]) => {
         const published = releases.filter((release) => !release.draft && !release.prerelease);
+        if (!published.length) return;
         setReleaseHistory(published);
         const installerTotal = published.reduce((releaseTotal, release) => releaseTotal + release.assets
-          .filter(isInstallerAsset)
+          .filter((asset) => isInstallerAsset(asset) || /\.msi$/i.test(asset.name))
           .reduce((assetTotal, asset) => assetTotal + (asset.download_count || 0), 0), 0);
         const portableTotal = published.reduce((releaseTotal, release) => releaseTotal + release.assets
           .filter(isPortableAsset)
@@ -206,14 +209,15 @@ export default function Home() {
     <section className="hero v5-hero" id="top">
       <div className="hero-copy">
         <p className="eyebrow"><span />{lang === "es" ? "IDE para Windows · Versión 5" : "Windows IDE · Version 5"}</p>
-        <h1>{lang === "es" ? "Crea complementos para Office en un solo IDE" : "Build Office add-ins in one IDE"}</h1>
-        <p className="hero-lede">{lang === "es" ? "Diseña la cinta, conecta tus controles con VBA y genera tu complemento desde un proyecto para Excel, Word o PowerPoint." : "Design the Ribbon, wire controls to VBA, and build your add-in from one project for Excel, Word, or PowerPoint."}</p>
+        <h1>{lang === "es" ? "El IDE para crear complementos de Office" : "The IDE for building Office add-ins"}</h1>
+        <p className="hero-lede">{lang === "es" ? "Diseña la cinta y los formularios, programa en VBA y genera tu complemento de Excel, Word o PowerPoint desde un proyecto .rusproj." : "Design the Ribbon and forms, write VBA, and build your Excel, Word, or PowerPoint add-in from one .rusproj project."}</p>
         <div className="office-host-pills"><span className="host-pill excel"><b>E</b>Excel</span><span className="host-pill word"><b>W</b>Word</span><span className="host-pill powerpoint"><b>P</b>PowerPoint</span></div>
         <div className="hero-actions"><a className="button button-primary" href={`${siteBase}/docs/v5/${lang === "es" ? "" : "?lang=en"}`}>{lang === "es" ? "Ver la guía de v5" : "Explore the v5 guide"} <span aria-hidden="true">→</span></a><a className="button button-secondary" href={latestRelease} target="_blank" rel="noreferrer">{lang === "es" ? "Descargar versión publicada" : "Download latest release"} <span aria-hidden="true">↓</span></a></div>
-        <p className="fine-print">{lang === "es" ? "La guía de v5 ya está disponible. GitHub Releases muestra la versión que puedes descargar." : "The v5 guide is available now. GitHub Releases shows which version you can download."}</p>
+        <p className="v5-release-total"><strong>{formatDownloads(downloadStats.total)}</strong> {lang === "es" ? "descargas totales" : "total downloads"} <span>{downloadStats.loaded ? "GitHub Releases" : lang === "es" ? "Último recuento verificado" : "Last verified count"}</span></p>
+        <p className="fine-print">{lang === "es" ? "Para Windows. La guía incluye un primer complemento de Excel paso a paso." : "For Windows. The guide walks you through your first Excel add-in."}</p>
       </div>
       <figure className="hero-product-shot">
-        <a href={`${siteBase}/screenshots/v5/workspace.png`}><img src={`${siteBase}/screenshots/v5/workspace.png`} width={1383} height={821} alt={lang === "es" ? "Explorador de proyectos junto al editor XML y la vista previa de la cinta" : "Project Explorer alongside the XML editor and Ribbon preview"} /></a>
+        <a href={`${siteBase}/screenshots/v5/workspace.png`}><img src={`${siteBase}/screenshots/v5/workspace.png`} width={1383} height={821} alt={lang === "es" ? "Explorador de proyectos junto al editor de XML RibbonX y el inspector de propiedades" : "Project Explorer alongside the RibbonX XML editor and property inspector"} /></a>
         <figcaption><span>v5 IDE</span>{lang === "es" ? "Captura real del IDE con un proyecto de ejemplo" : "Actual IDE screenshot with a sample project"}</figcaption>
       </figure>
     </section>
@@ -229,9 +233,10 @@ export default function Home() {
       </div>
       <a className="v5-text-link" href={`${siteBase}/docs/v5/${lang === "es" ? "" : "?lang=en"}#tutorial`}>{lang === "es" ? "Abrir el tutorial paso a paso" : "Open the step-by-step tutorial"} <span aria-hidden="true">→</span></a>
     </section>
+    <V5Gallery language={lang === "es" ? "es" : "en"} siteBase={siteBase} />
     <V4HomeSections lang={lang} siteBase={siteBase} />
 
-    <section className="host-explorer" aria-labelledby="host-explorer-title"><div><p className="eyebrow">{lang === "es" ? "Explora el flujo" : "Explore the workflow"}</p><h2 id="host-explorer-title">{lang === "es" ? "¿Qué complemento quieres crear?" : "Which add-in do you want to create?"}</h2><div className="host-tabs" role="tablist" aria-label="Office host">{(["Excel","Word","PowerPoint"] as const).map((host)=><button key={host} role="tab" aria-selected={selectedHost === host} onClick={()=>setSelectedHost(host)} style={{"--host-color":({Excel:"#217346",Word:"#2b579a",PowerPoint:"#d24726"} as const)[host]} as React.CSSProperties}>{host}</button>)}</div><div className="host-result" style={{"--host-color":hostData.color} as React.CSSProperties}><span>{hostData.extension}</span><div><h3>{selectedHost} RibbonX</h3><p>{hostData.use}</p><a href={`${siteBase}/docs/v5/`}>{lang === "es" ? "Ver documentación" : "View documentation"} →</a></div></div></div><figure><img src={`${siteBase}/screenshots/${hostData.preview}`} alt={`${selectedHost} RibbonX preview`}/><figcaption><i style={{background:hostData.color}}/>{selectedHost} · {hostData.extension}</figcaption></figure></section>
+    <section className="host-explorer" aria-labelledby="host-explorer-title"><div><p className="eyebrow">{lang === "es" ? "Explora el flujo" : "Explore the workflow"}</p><h2 id="host-explorer-title">{lang === "es" ? "¿Qué complemento quieres crear?" : "Which add-in do you want to create?"}</h2><div className="host-tabs" role="tablist" aria-label="Office host">{(["Excel","Word","PowerPoint"] as const).map((host)=><button key={host} role="tab" aria-selected={selectedHost === host} onClick={()=>setSelectedHost(host)} style={{"--host-color":({Excel:"#217346",Word:"#2b579a",PowerPoint:"#d24726"} as const)[host]} as React.CSSProperties}>{host}</button>)}</div><div className="host-result" style={{"--host-color":hostData.color} as React.CSSProperties}><span>{hostData.extension}</span><div><h3>{selectedHost} RibbonX</h3><p>{hostData.use}</p><a href={`${siteBase}/docs/v5/`}>{lang === "es" ? "Ver documentación" : "View documentation"} →</a></div></div></div><figure><a href={`${siteBase}/screenshots/v5/ribbon-designer.png`}><img src={`${siteBase}/screenshots/v5/ribbon-designer.png`} width={1180} height={711} loading="lazy" alt={lang === "es" ? "Diseñador Ribbon con un ejemplo de Excel" : "Ribbon designer with an Excel sample"}/></a><figcaption><i style={{background:"#217346"}}/>{lang === "es" ? "Diseñador Ribbon · Ejemplo de Excel" : "Ribbon Designer · Excel sample"}</figcaption></figure></section>
 
     <section className="section" id="download"><div className="section-heading"><p className="eyebrow">{t.get}</p><h2>{t.choose}</h2><p>{t.packageCopy}</p></div><div className="download-grid">
       <article className="download-card featured installer-card"><div className="card-top"><span>{t.recommended}</span><small>{currentVersion}</small></div><h3>{t.installer}</h3><p>{t.installerCopy}</p><ul><li>{installerAsset?.name || "Latest Windows installer"}</li><li>{formatSize(installerAsset?.size)}</li><li>Windows</li></ul>{downloadStats.loaded && <div className="asset-download-count" title={lang === "es" ? "Total histórico de descargas del instalador en todas las versiones" : "Historical installer downloads across all releases"}><span aria-hidden="true">↓</span><strong>{formatDownloads(downloadStats.installer)}</strong> {downloadsWord[lang]}</div>}<a href={installerAsset?.browser_download_url || currentReleaseUrl} target="_blank" rel="noreferrer">{installerAsset ? t.download : t.openRelease}<span>↗</span></a></article>
@@ -245,7 +250,6 @@ export default function Home() {
 
     <section className="manual-section" id="manual"><aside><p className="eyebrow">{lang === "es" ? `Documentación ${currentVersion}` : `${currentVersion} documentation`}</p><h2>{lang === "es" ? "Manual de principio a fin." : "The complete workflow."}</h2><p>{lang === "es" ? "Guía creada a partir de las funciones reales del programa para Excel, Word y PowerPoint." : "A guide based on the application’s real Excel, Word and PowerPoint workflows."}</p><a href="#download">{lang === "es" ? `Descargar ${currentVersion}` : `Download ${currentVersion}`} ↓</a></aside><div className="manual-chapters">{manual.map(([number,title,items])=><details key={String(number)} open={number === "01"}><summary><span>{String(number)}</span><h3>{String(title)}</h3><i>+</i></summary><ul>{(items as string[]).map((item)=><li key={item}>{item}</li>)}</ul></details>)}</div></section>
 
-    <section className="section screenshots" id="screenshots"><div className="section-heading"><p className="eyebrow">{t.inside}</p><h2>{t.insideTitle}</h2></div><div className="feature-list">{t.features.map(([title,body],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div><div className="gallery-heading"><h3>{t.gallery}</h3><p>{t.galleryCopy}</p></div><div className="real-shot-grid">{shots.map((shot,i)=><figure className={`app-shot app-shot-${i}`} key={shot}><img src={`${siteBase}/screenshots/${shot}`} alt={t.captions[i]} loading={i ? "lazy" : "eager"}/><figcaption>{t.captions[i]}</figcaption></figure>)}</div></section>
 
     <section className="advantages-section"><div className="advantages-intro"><p className="eyebrow">Ribbon UI Studio</p><h2>{x.advantage}</h2><p>{x.advantageBody}</p></div><div className="advantages-grid">{x.items.map((item,i)=><article key={item}><span>{String(i+1).padStart(2,"0")}</span><h3>{item}</h3></article>)}</div></section>
 
