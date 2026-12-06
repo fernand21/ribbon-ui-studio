@@ -155,3 +155,26 @@ linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.95));box-shadow:0
 .v4-doc-gallery figcaption small{grid-column:1/-1;font-size:11px;color:#7fc5ff;font-weight:700;letter-spacing:.01em}
 @media(max-width:900px){.v4-edition-grid,.v4-doc-cards,.v4-doc-gallery{grid-template-columns:1fr}.v4-doc-gallery figcaption{grid-template-columns:1fr}}
 @media(max-width:600px){.v4-showcase,.v4-editions,.v4-docs{padding:70px 14px}.v4-showcase h2,.v4-editions h2,.v4-docs h2{font-size:34px}.v4-edition-grid article{padding:24px 20px}.v4-matrix th,.v4-matrix td{padding:11px 9px;font-size:12px}.v4-showcase-image,.v4-doc-gallery figure{border-radius:12px}.v4-doc-gallery{gap:24px}.v4-doc-gallery figcaption{padding:14px 15px}}
+
+/* Version 5: homepage and illustrated guide */
+.v5-hero {align-items:center;gap:clamp(26px,5vw,64px)}
+.v5-hero h1 {font-size:clamp(2.4rem,4.7vw,4.45rem);line-height:1.03;letter-spacing:-.055em;text-wrap:balance}
+.v5-hero .hero-lede {max-width:34rem}
+.v5-hero .hero-product-shot {min-width:0;border:1px solid #d4e2eb;border-radius:18px;overflow:hidden;background:#f3f8fc;box-shadow:0 18px 46px #12385726}
+.v5-hero .hero-product-shot a {display:block}
+.v5-hero .hero-product-shot img,.v5-guide-gallery img {display:block;width:100%;height:auto}
+.v5-hero .hero-product-shot figcaption {padding:12px 16px}
+.v5-workflow,.v5-guide-gallery {max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(18px,4vw,36px)}
+.v5-workflow h2 {margin:.35em 0 .65em;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.035em}
+.v5-workflow-grid,.v5-guide-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px}
+.v5-workflow-grid>div,.v5-guide-gallery figure {min-width:0;margin:0;border:1px solid #dbe6ee;border-radius:16px;background:#fff;overflow:hidden}
+.v5-workflow-grid>div {padding:22px;background:#f4f8fc}
+.v5-workflow-grid>div>span {font:700 .78rem ui-monospace,monospace;color:#155487}
+.v5-workflow-grid h3 {margin:.65em 0 .25em;font-size:1.1rem}
+.v5-workflow-grid p,.v5-guide-gallery p {margin:.3em 0;color:#40566f;line-height:1.55}
+.v5-text-link {display:inline-block;margin-top:14px;color:#124f83;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.v5-guide-gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));padding-block:12px 20px}
+.v5-guide-gallery figcaption {padding:16px 20px}
+.v5-guide-gallery a:focus-visible,.v5-hero a:focus-visible,.v5-workflow a:focus-visible {outline:3px solid #126ab3;outline-offset:3px}
+.v5-guide-gallery figure>a:focus-visible {outline-offset:-4px}
+@media(max-width:650px){.v5-hero .hero-actions {display:grid;justify-items:start}.v5-hero .hero-product-shot {border-radius:12px}}

@@ -202,17 +202,32 @@ export default function Home() {
       <label className="language-picker"><span aria-hidden="true">◎</span><select value={lang} onChange={(e)=>changeLanguage(e.target.value as Lang)} aria-label="Language">{languages.map(([code,name])=><option key={code} value={code}>{name}</option>)}</select></label>
     </header>
 
-    <section className="hero" id="top">
-      <div className="hero-copy"><p className="eyebrow"><span />{t.free}</p><h1>{t.title}</h1><p className="hero-lede">{t.lede}</p><div className="office-host-pills" aria-label="Supported Office hosts"><span className="host-pill excel"><b>E</b>Excel</span><span className="host-pill word"><b>W</b>Word</span><span className="host-pill powerpoint"><b>P</b>PowerPoint</span><span className="host-pill ribbon"><b>R</b>RibbonX + VBA</span></div><div className="studio-flow" aria-label={lang === "es" ? "Flujo de Ribbon UI Studio" : "Ribbon UI Studio workflow"}><span><b>01</b>{lang === "es" ? "Diseña RibbonX" : "Design RibbonX"}</span><i>→</i><span><b>02</b>{lang === "es" ? "Programa VBA" : "Build VBA"}</span><i>→</i><span><b>03</b>{lang === "es" ? "Crea instaladores" : "Package installers"}</span></div><div className="hero-actions"><div className="download-action"><a className="button button-primary" href={latestRelease} target="_blank" rel="noreferrer">{t.download} <span>↓</span></a>{downloadStats.loaded && <span className="download-counter" title="GitHub Releases">↓ {formatDownloads(downloadStats.total)} {downloadsWord[lang]}</span>}</div><a className="button button-secondary" href="#docs">{t.quick} <span>→</span></a></div><p className="fine-print">{t.distributed} <span className="former-name">· {lang === "es" ? "Antes: Office Ribbon Editor" : "Formerly: Office Ribbon Editor"}</span></p></div>
-      <figure className="hero-product-shot"><img src={`${siteBase}/screenshots/editor-workspace-clean.png`} alt={t.captions[0]} /><figcaption><span>{currentVersion}</span>{t.captions[0]}</figcaption></figure>
+
+    <section className="hero v5-hero" id="top">
+      <div className="hero-copy">
+        <p className="eyebrow"><span />{lang === "es" ? "IDE para Windows · Versión 5" : "Windows IDE · Version 5"}</p>
+        <h1>{lang === "es" ? "Crea complementos para Office en un solo IDE" : "Build Office add-ins in one IDE"}</h1>
+        <p className="hero-lede">{lang === "es" ? "Diseña la cinta, conecta tus controles con VBA y genera tu complemento desde un proyecto para Excel, Word o PowerPoint." : "Design the Ribbon, wire controls to VBA, and build your add-in from one project for Excel, Word, or PowerPoint."}</p>
+        <div className="office-host-pills"><span className="host-pill excel"><b>E</b>Excel</span><span className="host-pill word"><b>W</b>Word</span><span className="host-pill powerpoint"><b>P</b>PowerPoint</span></div>
+        <div className="hero-actions"><a className="button button-primary" href={`${siteBase}/docs/v5/${lang === "es" ? "" : "?lang=en"}`}>{lang === "es" ? "Ver la guía de v5" : "Explore the v5 guide"} <span aria-hidden="true">→</span></a><a className="button button-secondary" href={latestRelease} target="_blank" rel="noreferrer">{lang === "es" ? "Descargar versión publicada" : "Download latest release"} <span aria-hidden="true">↓</span></a></div>
+        <p className="fine-print">{lang === "es" ? "La guía de v5 ya está disponible. GitHub Releases muestra la versión que puedes descargar." : "The v5 guide is available now. GitHub Releases shows which version you can download."}</p>
+      </div>
+      <figure className="hero-product-shot">
+        <a href={`${siteBase}/screenshots/v5/workspace.png`}><img src={`${siteBase}/screenshots/v5/workspace.png`} width={1383} height={821} alt={lang === "es" ? "Explorador de proyectos junto al editor XML y la vista previa de la cinta" : "Project Explorer alongside the XML editor and Ribbon preview"} /></a>
+        <figcaption><span>v5 IDE</span>{lang === "es" ? "Captura real del IDE con un proyecto de ejemplo" : "Actual IDE screenshot with a sample project"}</figcaption>
+      </figure>
     </section>
 
     <section className="trust-strip"><span>{t.madeFor}</span><b>Excel</b><b>Word</b><b>PowerPoint</b><b>Office Open XML</b><b>Ribbon UI Studio 5 · IDE</b></section>
 
-    <section style={{padding:"28px clamp(20px,5vw,76px)",background:"#eaf5fc",color:"#173452",borderBlock:"1px solid #d2e7f5"}}>
-      <h2 style={{fontSize:"clamp(24px,3vw,34px)",margin:"0 0 10px"}}>{lang === "es" ? "Ribbon UI Studio 5: ahora un IDE para Office" : "Ribbon UI Studio 5: now an Office add-in IDE"}</h2>
-      <p style={{maxWidth:900,lineHeight:1.6}}>{lang === "es" ? "Proyectos, Ribbon visual, código VBA con Monaco, UserForms clásicos, Modern Forms PRO, asistencia IA, recursos y generación de instaladores con InstallerLab." : "Projects, visual Ribbon design, VBA editing with Monaco, classic UserForms, PRO Modern Forms, AI assistance, resources, and InstallerLab deployment."}</p>
-      <a href={`${siteBase}/docs/v5/`} style={{display:"inline-block",fontWeight:700,color:"#125995"}}>{lang === "es" ? "Explorar el manual v5 y los tutoriales" : "Explore the v5 documentation and tutorials"} →</a>
+
+    <section className="v5-workflow" aria-labelledby="v5-workflow-title">
+      <p className="eyebrow">{lang === "es" ? "Del proyecto a Office" : "From project to Office"}</p>
+      <h2 id="v5-workflow-title">{lang === "es" ? "Tu primer complemento de Excel" : "Your first Excel add-in"}</h2>
+      <div className="v5-workflow-grid">
+        {(lang === "es" ? [["01","Crea el proyecto","Empieza con un .rusproj o importa un archivo de Office compatible sin editar el original."],["02","Diseña y conecta","Agrega una pestaña, un grupo y un botón. Enlaza el botón con un callback VBA."],["03","Compila y prueba","Genera el XLAM en una carpeta aparte y confirma en Excel que el botón ejecuta la macro."]] : [["01","Create the project","Start with a .rusproj or import a supported Office file without editing the original."],["02","Design and connect","Add a tab, group, and button. Connect the button to a VBA callback."],["03","Build and test","Generate the XLAM in a separate folder and confirm in Excel that the button runs the macro."]]).map(([number,title,body]) => <div key={number}><span>{number}</span><h3>{title}</h3><p>{body}</p></div>)}
+      </div>
+      <a className="v5-text-link" href={`${siteBase}/docs/v5/${lang === "es" ? "" : "?lang=en"}#tutorial`}>{lang === "es" ? "Abrir el tutorial paso a paso" : "Open the step-by-step tutorial"} <span aria-hidden="true">→</span></a>
     </section>
     <V4HomeSections lang={lang} siteBase={siteBase} />
 
