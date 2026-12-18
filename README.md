@@ -2,7 +2,9 @@
 
 Ribbon UI Studio is a Windows desktop **integrated development environment for Microsoft Office add-ins**, combining a project explorer, visual RibbonX designer, Monaco-powered XML and VBA editing, callback diagnostics, resource management, classic VBA UserForms and additional PRO workflows.
 
-> Documentation for the v5 product line is in preparation. **Check GitHub Releases for the version actually published.** The documentation and marketing may describe the upcoming v5 scope before the stable binary is released.
+**Current public release: [Ribbon UI Studio 5.0.0](https://github.com/fernand21/ribbon-ui-studio/releases/tag/v5.0.0).** It is a Windows IDE for building Microsoft Office add-ins for Excel, Word, and PowerPoint. Start with the [v5 IDE guide](https://fernand21.github.io/ribbon-ui-studio/docs/v5/) or [download the latest release](https://github.com/fernand21/ribbon-ui-studio/releases/latest). Version 4 remains available in the documentation and release archives.
+
+**Español:** Ribbon UI Studio 5 es un IDE para Windows que reúne el diseño visual de RibbonX, la edición de VBA y la compilación de complementos de Excel, Word y PowerPoint.
 
 ## Guides
 
