@@ -17,7 +17,11 @@ test("server-renders the Ribbon UI Studio website", async () => {
   const html = await response.text();
   assert.match(html, /Ribbon UI Studio/);
   assert.match(html, /The IDE for building Office add-ins/);
-  assert.match(html, /Download latest release/);
+  assert.match(html, /Download for Windows/);
+  assert.match(html, /Build your first add-in/);
+  assert.match(html, /aria-label="IDE screenshots"/);
+  assert.match(html, /aria-pressed="true"[^>]*>Project/);
+  assert.match(html, /href="https:\/\/github\.com\/fernand21\/ribbon-ui-studio\/releases\/latest"/);
   assert.match(html, /Documentation/);
   assert.match(html, /id="screenshots"/);
   assert.match(html, /Look inside the IDE/);

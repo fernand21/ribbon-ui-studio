@@ -6,7 +6,7 @@ const socialImage = "https://fernand21.github.io/ribbon-ui-studio/og.png";
 export const metadata: Metadata = {
   title: "Ribbon UI Studio Documentation — Legacy v4 — RibbonX, VBA, imageMso & Office Add-ins",
   description:
-    "Archived Ribbon UI Studio v4 documentation for the Ribbon Visual Designer, native VBA UserForms, PRO Modern Forms, modern VBA-compatible dialogs, add-in licensing, RibbonX/VBA workflows and InstallerLab-based EXE/MSI/Bundle deployment.",
+    "Historical documentation for Ribbon UI Studio 4. For the current Microsoft Office add-in IDE, see the Ribbon UI Studio 5 documentation.",
   keywords: [
     "Ribbon UI Studio documentation",
     "RibbonX editor documentation",
@@ -50,11 +50,10 @@ export default function DocumentationPage() {
     dateModified: "2026-10-09",
     mainEntityOfPage: "https://fernand21.github.io/ribbon-ui-studio/docs/",
     about: {
-      "@type": "SoftwareApplication",
-      name: "Ribbon UI Studio",
-      softwareVersion: "4.0.0",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Windows"
+      "@type": "Thing",
+      name: "Ribbon UI Studio 4 (legacy)",
+      description: "Superseded by Ribbon UI Studio 5, the current Windows IDE for Microsoft Office add-ins.",
+      url: "https://fernand21.github.io/ribbon-ui-studio/docs/"
     },
     author: { "@type": "Person", name: "Fernando Arevalo" }
   };

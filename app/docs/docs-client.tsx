@@ -108,7 +108,7 @@ export default function DocsClient() {
         </label>
       </header>
 
-      <div style={{padding:"14px 30px",background:"#eaf5fc",textAlign:"center",color:"#173452"}}><strong>{lang === "es" ? "La nueva documentación del IDE v5 está disponible." : "The new v5 IDE documentation is available."}</strong> <a href={`${siteBase}/docs/v5/`} style={{color:"#125995",fontWeight:700}}>{lang === "es" ? "Abrir manual v5" : "Open v5 manual"} →</a></div>
+      <div style={{padding:"14px 30px",background:"#eaf5fc",textAlign:"center",color:"#173452"}}><strong>{lang === "es" ? "Archivo de Ribbon UI Studio v4. La versión vigente es Ribbon UI Studio 5, el IDE para crear complementos de Microsoft Office en Windows." : "Archive for Ribbon UI Studio v4. The current release is Ribbon UI Studio 5, the Windows IDE for Microsoft Office add-ins."}</strong> <a href={`${siteBase}/docs/v5/`} style={{color:"#125995",fontWeight:700}}>{lang === "es" ? "Abrir manual v5" : "Open v5 manual"} →</a></div>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}><span />{t.official}</p>
