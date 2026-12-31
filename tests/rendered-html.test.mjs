@@ -20,11 +20,16 @@ test("server-renders the Ribbon UI Studio website", async () => {
   assert.match(html, /Download for Windows/);
   assert.match(html, /Build your first add-in/);
   assert.match(html, /aria-label="IDE screenshots"/);
-  assert.match(html, /aria-pressed="true"[^>]*>Project/);
+  assert.match(html, /aria-pressed="true"[^>]*>Overview/);
   assert.match(html, /href="https:\/\/github\.com\/fernand21\/ribbon-ui-studio\/releases\/latest"/);
   assert.match(html, /Documentation/);
   assert.match(html, /id="screenshots"/);
   assert.match(html, /Look inside the IDE/);
+  assert.match(html, /v5-overview-promo\.png/);
+  for (const file of ["v5-gallery-workspace", "v5-gallery-ribbon", "v5-gallery-classic-userforms", "v5-gallery-modern-forms"]) {
+    assert.ok(html.includes(file + ".png"), `Missing gallery asset: ${file}`);
+  }
+  assert.match(html, /IDE feature overview/);
   assert.match(html.replace(/<!--.*?-->/g, ""), /class="v5-release-total"><strong>[\d,]+<\/strong> total downloads/);
   assert.doesNotMatch(html, /v4-ribbon-visual-designer\.png/);
   assert.match(html, /"softwareVersion":"5\.0\.0"/);

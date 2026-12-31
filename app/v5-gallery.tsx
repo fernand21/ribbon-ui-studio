@@ -73,6 +73,21 @@ const shots: Shot[] = [
   }
 ];
 
+// Homepage uses the new, uncropped promotional gallery. The tutorial retains
+// its original screenshots and exact chapter references.
+const homeShots: Shot[] = [
+  { ...shots[0], file: "v5-gallery-workspace.png", width: 1383, height: 821 },
+  { ...shots[1], file: "v5-gallery-ribbon.png", width: 1465, height: 880 },
+  { ...shots[2], file: "v5-gallery-classic-userforms.png", width: 1573, height: 1028 },
+  {
+    file: "v5-gallery-modern-forms.png", width: 1467, height: 955,
+    title: { es: "Modern Forms", en: "Modern Forms" },
+    description: { es: "Diseñador visual y runtime de formularios modernos, disponible en la edición PRO.", en: "Visual designer and runtime for modern forms, available in the PRO edition." },
+    section: { es: "modern", en: "modernforms" }, pro: true
+  },
+  shots[3]
+];
+
 export function V5Gallery({ language, siteBase, inGuide = false }: { language: Language; siteBase: string; inGuide?: boolean }) {
   const es = language === "es";
   const guide = inGuide ? "" : `${siteBase}/docs/v5/${es ? "" : "?lang=en"}`;
@@ -84,7 +99,7 @@ export function V5Gallery({ language, siteBase, inGuide = false }: { language: L
         <p>{es ? "Ejemplos capturados dentro del programa. Abre cualquier imagen para verla a tamaño completo o sigue el capítulo de la guía." : "Examples captured in the actual application. Open an image at full size or follow the related chapter in the guide."}</p>
       </header>
       <div className="v5-tour-grid">
-        {shots.map(shot => {
+        {(inGuide ? shots : homeShots).map(shot => {
           const image = `${siteBase}/screenshots/v5/${shot.file}`;
           return (
             <article className="v5-tour-card" key={shot.file}>

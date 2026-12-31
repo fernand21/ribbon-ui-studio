@@ -71,16 +71,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     images: [{
-      url: "screenshots/v5/workspace.png",
-      width: 1383, height: 821,
-      alt: "Ribbon UI Studio 5 IDE: Project Explorer and RibbonX editor"
+      url: "screenshots/v5/v5-overview-promo.png",
+      width: 1920, height: 1080,
+      alt: "Ribbon UI Studio 5: Visual RibbonX Designer, VBA editor, UserForms and Modern Forms"
     }]
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["screenshots/v5/workspace.png"]
+    images: ["screenshots/v5/v5-overview-promo.png"]
   }
 };
 

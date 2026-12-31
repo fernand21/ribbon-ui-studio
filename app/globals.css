@@ -234,7 +234,7 @@ linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.95));box-shadow:0
 .ide-home .ide-preview-controls button:hover{background:#253a56;color:#fff}
 .ide-home .ide-preview-controls button[aria-pressed=true]{background:#263d5c;border-color:#55779d;color:#f4f8ff}
 .ide-home .ide-preview-image{background:#0b1422;cursor:zoom-in}
-.ide-home .v5-hero .ide-preview-image img{width:100%;height:auto;aspect-ratio:1383/821;object-fit:contain}
+.ide-home .v5-hero .ide-preview-image img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .ide-home .v5-hero .hero-product-shot figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.79rem;color:#d1e1f4;background:#111c2d}
 .ide-home .hero-product-shot figcaption a{color:#a8dcff;white-space:nowrap;font-weight:700}
 .ide-home .v5-workflow{padding-block:clamp(40px,6vw,80px)}
